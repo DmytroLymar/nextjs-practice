@@ -4,6 +4,7 @@ import { Providers } from '@/src/app/providers';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 import type { Database } from '@/src/lib/supabase.types';
+import { AppHeader } from '@/src/components/AppHeader';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
     const cookieStore = await cookies();
@@ -28,5 +29,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     } = await supabase.auth.getUser();
     if (!user) redirect('/login');
 
-    return <Providers initialUser={{ id: user.id, email: user.email ?? null }}>{children}</Providers>;
+    return (
+        <Providers initialUser={{ id: user.id, email: user.email ?? null }}>
+            <div className='min-h-screen bg-white'>
+                <AppHeader />
+                <main className='mx-auto max-w-5xl p-6'>{children}</main>
+            </div>
+        </Providers>
+    );
 }
