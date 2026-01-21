@@ -1,54 +1,36 @@
 'use client';
 
 import * as React from 'react';
-import type { Session, User } from '@supabase/supabase-js';
-import { supabaseClient } from '@/src/lib/supabaseClient';
+import { useRouter } from 'next/navigation';
+
+type AuthUser = { id: string; email: string | null };
 
 type AuthContextValue = {
-    session: Session | null;
-    user: User | null;
+    user: AuthUser | null;
     isLoading: boolean;
-    accessToken: string | null;
     signOut: () => Promise<void>;
 };
 
 const AuthContext = React.createContext<AuthContextValue | null>(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-    const [session, setSession] = React.useState<Session | null>(null);
-    const [isLoading, setIsLoading] = React.useState(true);
+export function AuthProvider({ children, initialUser }: { children: React.ReactNode; initialUser: AuthUser | null }) {
+    const router = useRouter();
+    const [user, setUser] = React.useState<AuthUser | null>(initialUser);
+    const [isLoading, setIsLoading] = React.useState(false);
 
-    React.useEffect(() => {
-        let mounted = true;
-
-        supabaseClient.auth.getSession().then(({ data }) => {
-            if (!mounted) return;
-            setSession(data.session ?? null);
-            setIsLoading(false);
+    async function signOut() {
+        setIsLoading(true);
+        await fetch('/api/auth/logout', {
+            method: 'POST',
+            credentials: 'include'
         });
+        setUser(null);
+        setIsLoading(false);
+        router.replace('/login');
+        router.refresh();
+    }
 
-        const { data: sub } = supabaseClient.auth.onAuthStateChange((_event, newSession) => {
-            setSession(newSession);
-            setIsLoading(false);
-        });
-
-        return () => {
-            mounted = false;
-            sub.subscription.unsubscribe();
-        };
-    }, []);
-
-    const value: AuthContextValue = {
-        session,
-        user: session?.user ?? null,
-        isLoading,
-        accessToken: session?.access_token ?? null,
-        signOut: async () => {
-            await supabaseClient.auth.signOut();
-        }
-    };
-
-    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+    return <AuthContext.Provider value={{ user, isLoading, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

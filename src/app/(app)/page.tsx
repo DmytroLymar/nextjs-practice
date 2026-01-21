@@ -1,7 +1,7 @@
 import { gqlFetch } from '@/src/lib/gqlFetch.server';
-import { SpendingChart } from '../components/SpendingChart';
-import { RecordsGrid } from '../components/RecordsGrid';
-import { AuthBar } from '../components/AuthBar';
+import { SpendingChart } from '../../components/SpendingChart';
+import { RecordsGrid } from '../../components/RecordsGrid';
+import { AuthBar } from '../../components/AuthBar';
 
 type Data = {
     categories: { id: string; name: string }[];
