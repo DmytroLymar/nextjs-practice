@@ -1,6 +1,7 @@
 import { gqlFetch } from '@/src/lib/gqlFetch.server';
 import { SpendingChart } from '../components/SpendingChart';
 import { RecordsGrid } from '../components/RecordsGrid';
+import { AuthBar } from '../components/AuthBar';
 
 type Data = {
     categories: { id: string; name: string }[];
@@ -32,6 +33,9 @@ export default async function HomePage() {
             <h1 className='text-2xl font-bold'>Finance Tracker (MVP)</h1>
 
             <section className='rounded-xl border p-4'>
+                <AuthBar />
+            </section>
+            <section className='rounded-xl border p-4'>
                 <h2 className='font-semibold mb-2'>Categories</h2>
                 <ul className='list-disc pl-5'>
                     {data.categories.map((c) => (
@@ -53,12 +57,8 @@ export default async function HomePage() {
                     ))}
                 </div>
             </section>
-            <section className='rounded-xl border p-4'>
-                <SpendingChart />
-            </section>
-            <section className='rounded-xl border p-4'>
-                <RecordsGrid />
-            </section>
+            <SpendingChart />
+            <RecordsGrid />
         </main>
     );
 }
