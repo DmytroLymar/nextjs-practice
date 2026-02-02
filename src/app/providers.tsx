@@ -4,6 +4,8 @@
 import * as React from 'react';
 import { ThemeProvider, CssBaseline, createTheme } from '@mui/material';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { AuthProvider } from '@/src/providers/AuthProvider';
 
 type AuthUser = { id: string; email: string | null };
@@ -14,8 +16,10 @@ export function Providers({ children, initialUser }: { children: React.ReactNode
     return (
         <AppRouterCacheProvider>
             <ThemeProvider theme={theme}>
-                <CssBaseline />
-                <AuthProvider initialUser={initialUser}>{children}</AuthProvider>
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <CssBaseline />
+                    <AuthProvider initialUser={initialUser}>{children}</AuthProvider>
+                </LocalizationProvider>
             </ThemeProvider>
         </AppRouterCacheProvider>
     );

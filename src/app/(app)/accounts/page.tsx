@@ -1,7 +1,5 @@
+import { AccountsPageClient } from '@/src/components/accounts/AccountsPageClient';
+
 export default function AccountsPage() {
-    return (
-        <div className='space-y-4'>
-            <h1 className='text-2xl font-bold'>Accounts</h1>
-        </div>
-    );
+    return <AccountsPageClient />;
 }

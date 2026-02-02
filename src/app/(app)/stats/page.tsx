@@ -1,7 +1,9 @@
+import { StatsPageClient } from '@/src/components/stats/StatsPageClient';
+
 export default function StatsPage() {
     return (
-        <div className='space-y-4'>
-            <h1 className='text-2xl font-bold'>Stats</h1>
-        </div>
+        <main className='mx-auto max-w-6xl p-6 space-y-6'>
+            <StatsPageClient />
+        </main>
     );
 }

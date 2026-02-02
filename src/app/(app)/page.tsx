@@ -1,7 +1,5 @@
-export default function HomePage() {
-    return (
-        <div className='space-y-4'>
-            <h1 className='text-2xl font-bold'>Dashboard</h1>
-        </div>
-    );
+import { DashboardPageClient } from '@/src/components/dashboard/DashboardPageClient';
+
+export default function DashboardPage() {
+    return <DashboardPageClient />;
 }
